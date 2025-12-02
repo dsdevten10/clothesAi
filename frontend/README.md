@@ -34,4 +34,24 @@ comando che inserisce i dati dentro la tabella
 
 i can see the DB set in SQLiteStudio
 
+## git commit set up backend database migration , seeding 
 
+------------------------------------
+
+npm i cors express 
+1) creazione del file server.js dove all interno ci faccio partire il framework express.js 
+documentazione ufficiale 
+
+2) creazione del file clothes.js , router interagisce con la 
+
+
+---------------
+fronend fetching data 
+npm install axios 
+
+putting the images in a static syle in the back end 
+http://localhost:8080/api/clothes
+>> show the json with all the data took from the database 
+
+
+problem fetching pictures solved - the browser was blocking fetching the datas
