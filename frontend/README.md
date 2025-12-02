@@ -10,3 +10,28 @@ npm i react@latest react-dom@latest
 
 npm install react-router-dom
 
+
+
+-------
+backend installing node.js
+installing express 
+
+---------
+## npx knex migrate:make create_clothes_table
+Questo creerà automaticamente un file dentro db/migrations/.
+
+## npx knex migrate:latest
+comando che crea fisicamente le tabelle dentro il DB >> La tabella clothes con le colonne che hai definito.
+
+## npx knex seed:run
+Questo popolerà la tabella con i dati che abbiamo definito. >> si puo vedere su SQLiteStudio 
+
+## npx knex seed:make clothes_seed
+modifico i dati all interno del file clothes_seeds - perche voglio che siano quelli ad essere inseriti nella table clothes del tabased sqlite3
+
+## npx knex seed:run
+comando che inserisce i dati dentro la tabella 
+
+i can see the DB set in SQLiteStudio
+
+
