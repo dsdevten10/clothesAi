@@ -22,6 +22,7 @@ exports.down = function(knex) {
   
 };
 
+//SCHEMA BUILDER 
 // questo file crea la tabella sul database 
 //npx knex migrate:make create_clothes_table
 //La migration è un file che crea la struttura del database.

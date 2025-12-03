@@ -5,6 +5,9 @@ import { Route, Routes } from "react-router-dom"
 import Home from "../Pages/Home"
 import Philosophy from "../Pages/Philosophy"
 import Clothes from "../Pages/Clothes"
+import SignInBusiness from "../Pages/SignInBusiness"
+import LogInBusiness from "../Pages/LogInBusiness"
+import DashPage from "../Pages/DashPage"
 
 export default function RouterApp(){
     return (
@@ -12,6 +15,10 @@ export default function RouterApp(){
             <Route path="/" element={<Home/>}/>
             <Route path="/philosophy" element={<Philosophy/>}/>
             <Route path="/Clothes" element={<Clothes/>}/>
+            <Route path="/signin-business" element={<SignInBusiness/>}/>
+            <Route path="/login-business" element={<LogInBusiness/>}/>
+            <Route path="/dash" element={<DashPage/>}/>
+
         </Routes>
     )
 }

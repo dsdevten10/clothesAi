@@ -1,9 +1,12 @@
 // framework che permette di lavorare all interno di node.js 
+require("dotenv").config();
+
 
 const express = require('express'); 
 const cors = require("cors")
 const path = require("path");
 const clothesRoutes = require("./routes/clothes")
+const authRoutes = require("./routes/authRoutes")
 
 const app = express();
 
@@ -19,6 +22,7 @@ app.use((req, res, next)=> {
 
 // ROUTES 
 app.use("/api/clothes", clothesRoutes); 
+app.use("/auth", authRoutes); 
 
 //route per le immagini statiche 
 app.use(

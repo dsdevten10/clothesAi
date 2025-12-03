@@ -7,7 +7,7 @@ export default function Footer() {
 
         {/* LEFT - BRAND */}
         <div>
-          <h2 className="text-2xl font-bold text-orange-600">CLOTHESAI</h2>
+          <h2 className="text-2xl font-bold text-pink-600">CLOTHESAI</h2>
           <p className="text-sm mt-2 text-gray-400">
             Tradition • Excellence • Passion  
           </p>

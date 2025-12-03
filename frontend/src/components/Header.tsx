@@ -31,15 +31,15 @@ export default function Header() {
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
 
         {/* LOGO */}
-        <Link to="/" className="text-2xl font-bold tracking-wide text-orange-700" aria-label="company-Logo">
+        <Link to="/" className="text-2xl font-bold tracking-wide text-pink-700" aria-label="company-Logo">
           CLOTHES<span className="text-gray-800">AI</span>
         </Link>
 
         {/* NAVBAR */}
         <nav className="hidden md:flex items-center gap-8 text-lg font-medium">
-          <Link to="/" className="hover:text-orange-600 transition">Home</Link>
-          <Link to="/philosophy" className="hover:text-orange-600 transition">Philosophy</Link>
-          <Link to="/clothes" className="hover:text-orange-600 transition">Clothes</Link>
+          <Link to="/" className="hover:text-pink-600 transition">Home</Link>
+          <Link to="/philosophy" className="hover:text-pink-600 transition">Philosophy</Link>
+          <Link to="/clothes" className="hover:text-pink-600 transition">Clothes</Link>
 
         </nav>
 
@@ -54,7 +54,7 @@ export default function Header() {
                 setOpenLogin(false)
             
             }}
-              className="px-4 py-2 bg-orange-700 text-white rounded-md hover:bg-orange-800 transition"
+              className="px-4 py-2 bg-pink-700 text-white rounded-md hover:bg-pink-800 transition"
             >
               Sign In
             </button>
@@ -71,7 +71,7 @@ export default function Header() {
                   Sign In Customer
                 </Link>
                 <Link
-                  to="/signup-business"
+                  to="/signin-business"
                   className="block px-4 py-2 hover:bg-gray-100 rounded"
                 >
                   Sign In Business

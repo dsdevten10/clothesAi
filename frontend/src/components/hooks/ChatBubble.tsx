@@ -30,7 +30,7 @@ export default function ChatBubble({ children }: ChatBubbleProps) {
 
   return (
     <div
-      className="bg-orange-800 text-white rounded-xl shadow-lg border border-orange-300
+      className="bg-pink-800 text-white rounded-xl shadow-lg border border-pink-300
                  w-[80vw] max-w-4xl h-[60vh] p-6 flex flex-col"
     >
       {/* Area scrollabile */}
