@@ -5,7 +5,7 @@ require("dotenv").config();
 const express = require('express'); 
 const cors = require("cors")
 const path = require("path");
-const clothesRoutes = require("./routes/clothes")
+const clothesRoutes = require("./routes/clothesRoutes")
 const authRoutes = require("./routes/authRoutes")
 
 const app = express();
@@ -21,7 +21,7 @@ app.use((req, res, next)=> {
 })
 
 // ROUTES 
-app.use("/api/clothes", clothesRoutes); 
+app.use("/api/clothes", clothesRoutes); // ora punta al file corretto 
 app.use("/auth", authRoutes); 
 
 //route per le immagini statiche 

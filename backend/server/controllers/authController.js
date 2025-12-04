@@ -61,7 +61,6 @@ exports.login = async (req, res) => {
                 return res.status(400).json({error: "Invalid credentials"}); 
             }
 
-            console.log(process.env.JWT_SECRET)
             //3 GENERIAMO IL TOKEN
 
             const token = jwt.sign(

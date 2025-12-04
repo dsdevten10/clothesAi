@@ -1,7 +1,6 @@
 // serve per configurare il database che il tuo backend usera tramite knex 
 // tutte le info del dabase 
 // CREA IL DATABASE IN AUTOMATICO DOPO CHE >> 
-require("dotenv").config();
 
 const path = require("path"); 
 

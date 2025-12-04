@@ -66,13 +66,13 @@ export default function Header() {
               >
                 <Link
                   to="/signup-user"
-                  className="block px-4 py-2 hover:bg-gray-100 rounded cursor-pointer"
+                  className="block px-4 py-2 hover:bg-pink-100 rounded cursor-pointer"
                 >
                   Sign In Customer
                 </Link>
                 <Link
                   to="/signin-business"
-                  className="block px-4 py-2 hover:bg-gray-100 rounded"
+                  className="block px-4 py-2 hover:bg-pink-100 rounded"
                 >
                   Sign In Business
                 </Link>
@@ -99,13 +99,13 @@ export default function Header() {
               >
                 <Link
                   to="/login-user"
-                  className="block px-4 py-2 hover:bg-gray-100 rounded"
+                  className="block px-4 py-2 hover:bg-pink-100 rounded"
                 >
                   Login Customer
                 </Link>
                 <Link
                   to="/login-business"
-                  className="block px-4 py-2 hover:bg-gray-100 rounded"
+                  className="block px-4 py-2 hover:bg-pink-100 rounded"
                 >
                   Login Business
                 </Link>

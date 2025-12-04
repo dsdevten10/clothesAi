@@ -32,7 +32,14 @@ export default function ClothesMain() {
                   crossOrigin="anonymous"
 
             />
-            <h2 className="text-xl font-semibold">{item.name}</h2>
+            <div className="flex items-center gap-3 mb-2">
+  <p className="border border-black rounded-full w-10 h-10 flex items-center justify-center font-bold">
+    {item.items}
+  </p>
+
+  <h2 className="text-xl font-semibold">{item.name}</h2>
+</div>
+
             <p className="text-gray-600 text-lg">£ {item.price.toFixed(2)}</p>
           </div>
         ))}

@@ -136,18 +136,73 @@ post
 to do 
 🟡 LEZIONE 4 — Middleware di Protezione JWT
 
-creazione del middleware 
+sta tra il front end e la business logic 
+creazione del middleware bearer + lksadjlaksjdlaksjd 
+middleware di autenticazione 
+
+-------
 
 
 
-🟩 LEZIONE 5 — Connessione Frontend → Backend
+🟩 LEZIONE 5 — Connessione Frontend → Backend JWT
+devo implementare JWT token al front end 
+
 🟨 LEZIONE 6 — Creazione Pagina Protetta in React
+
+## protected route dash 
+- creation protected /dash route 
+- only if there is a token 
 🟩 LEZIONE 7 — Test + Debug come un vero Developer
+
+done yesterday 4 December 2025
+
+
+
+## stand up 
+installed bcrypt , jsonwebtoken
+
+done yesterday  
+provo a fare l autenticazione con JWT token 
+
+GOAL creation LoginPage >> creation Dashboard page >> CRUD 
+⦁	creation table business signin table / login fetchin hash_pass 
+⦁	installed  bcrypt, jsonwebtoken allow me to create a cripted password 
+⦁	>> creation route authRoutes post method >> testing POSTMAN ROUTES 
+
+3. ENDPOINT LOGIN 
+⦁	installed dotenv >>
+
+4. middleware protection pages JWT 
+⦁	middleware bearer 
+
+5 Connection frontend >> backend JWT 
+⦁	implement JWT from the front end 
+
+6. Creation protected /dash page in react 
+⦁	it can be open only if there is now the token 
+
+blockers 
+.env I could not read the file >> solution: same level of the server.js (entry point of the app )
+⦁	I spent a lot of time to implement 
+
+
+next CRUD database from protected Dashboard page 
+
+⦁	update react signin page >> login page 
+⦁	dashboard implement CRUD for the database 
+⦁	if time implement user page 
+
+
+
 
 
 ERRORI 
 obj blocker immagini static >> solved passando un header e dicendogli che tipo di file png 
 
 non riuscivo a usare post postaman , devi riavviare il server ogni volta 
+
+JWT .env deve stare nello stesso livello di server.js per dotnev 
+
+
 
 

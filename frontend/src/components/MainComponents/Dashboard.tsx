@@ -1,7 +1,11 @@
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { AuthContext } from "../../context/AuthContext";
+
 
 export default function Dashboard() {
   const [clothes, setClothes] = useState([]);
+    const { token } = useContext(AuthContext); // ⬅ Leggo il token
+
 
   // Fetch clothes from backend
   useEffect(() => {
@@ -17,6 +21,43 @@ export default function Dashboard() {
     fetchClothes();
   }, []);
 
+  // AGGIORNO ITEM.ITEMS 
+function increaseItem(id) {
+  setClothes(prev =>
+    prev.map(item =>
+      item.id === id ? { ...item, items: item.items + 1 } : item
+    )
+  );
+}
+
+function decreaseItem(id) {
+  setClothes(prev =>
+    prev.map(item =>
+      item.id === id ? { ...item, items: Math.max(0, item.items - 1) } : item
+    )
+  );
+}
+
+// UPDATE DB
+async function updateItem(id, items) {
+  try {
+    const res = await fetch(`http://localhost:8080/api/clothes/${id}`, {
+      method: "PUT",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ items }),
+    });
+
+    const data = await res.json();
+    console.log("Updated:", data);
+    alert("Database aggiornato!");
+  } catch (error) {
+    console.error("Errore update:", error);
+  }
+}
+
   return (
     <div className="min-h-screen bg-gray-100 p-8">
       <h1 className="text-4xl font-bold mb-10 text-center">Welcome to the Dashboard</h1>
@@ -25,26 +66,34 @@ export default function Dashboard() {
         {clothes.map((item) => (
           <div
             key={item.id}
-            className="bg-white p-4 rounded-2xl shadow-md border transform transition-all duration-300 hover:-translate-y-2 w-full max-w-xs mx-auto"
+            className="bg-white p-4 rounded-2xl shadow-md border transform transition-all duration-300 hover:-translate-y-2 w-full max-w-xs mx-auto flex flex-col items-center text-center"
           >
             <img
               src={item.image}
               alt={item.name}
-              className="w-full h-36 object-cover rounded-xl mb-3"
+              className="w-full h-36 object-contain rounded-xl mb-3"
             />
-
+<p className="w-12 h-12 flex items-center justify-center text-xl font-bold border-2 border-black rounded-full">
+  {item.items}
+</p>
             <h2 className="text-lg font-semibold capitalize">{item.name}</h2>
             <p className="text-gray-700 text-md">${item.price}</p>
 
             {/* Buttons */}
             <div className="mt-3 flex gap-3">
-              <button className="px-4 py-2 rounded-xl bg-pink-500 text-white font-bold hover:bg-pink-600 transition">
+              <button onClick={() => increaseItem(item.id)} className="px-4 py-2 rounded-xl bg-pink-500 text-white font-bold hover:bg-pink-600 transition">
                 +
               </button>
-              <button className="px-4 py-2 rounded-xl bg-black text-white font-bold hover:bg-gray-800 transition">
+              <button onClick={() => decreaseItem(item.id)} className="px-4 py-2 rounded-xl bg-black text-white font-bold hover:bg-gray-800 transition">
                 -
               </button>
             </div>
+            <button
+            onClick={()=> updateItem(item.id, item.items)}
+           className="w-full mt-4 py-3 bg-pink-500 text-white font-bold rounded-xl hover:bg-pink-600 transition"
+                  >
+               UPDATE DB
+            </button>
           </div>
         ))}
       </div>

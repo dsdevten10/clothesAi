@@ -1,18 +1,56 @@
+import { useContext, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../context/AuthContext";
+
+
 export default function LoginMain() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState("");
+
+const { login } = useContext(AuthContext);
+  const navigate = useNavigate();
+
+  async function handleLogin(e) {
+    e.preventDefault();
+
+    const payload = { email, password };
+
+    try {
+      const res = await fetch("http://localhost:8080/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      const data = await res.json();
+
+      if (res.ok) {
+        login(data.token);  // <--- 🔥🔥 FIX QUI
+        navigate("/dash");// 👉 Redirect alla dashboard
+        
+      } else {
+        setError(data.message);
+      }
+    } catch (err) {
+      setError("Errore di connessione al server.");
+    }
+  }
+
   return (
     <div className="w-full min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
         <h1 className="text-2xl font-semibold mb-6 text-center">Login</h1>
 
-        {/* IMPORTANT FIELDS FOR AUTH: email OR phone + password */}
-        <form className="space-y-4">
+        <form className="space-y-4" onSubmit={handleLogin}>
           <div>
             <label className="block mb-1 font-medium">Email</label>
             <input
               type="email"
-              name="email"
               className="w-full p-2 border rounded-xl"
               required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
             />
           </div>
 
@@ -20,11 +58,14 @@ export default function LoginMain() {
             <label className="block mb-1 font-medium">Password</label>
             <input
               type="password"
-              name="password"
               className="w-full p-2 border rounded-xl"
               required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
             />
           </div>
+
+          {error && <p className="text-red-500">{error}</p>}
 
           <button
             type="submit"
@@ -33,13 +74,6 @@ export default function LoginMain() {
             Sign In
           </button>
         </form>
-
-        {/* Example request payload (for reference):
-          {
-            email: "example@mail.com",
-            password: "userPassword" // password normal, backend will hash
-          }
-        */}
       </div>
     </div>
   );
