@@ -1,9 +1,9 @@
 import Dashboard from "../components/MainComponents/Dashboard"
-import Header from "../components/Header"
+import HeaderProtected from "../components/HeaderProtected";
 import Footer from "../components/Footer"
 
 import { useContext, useEffect } from "react";
-import { AuthContext } from "../context/AuthContext";
+import {AuthContext} from "../context/AuthContext";
 
 
 export default function DashPage(){
@@ -14,7 +14,7 @@ export default function DashPage(){
   }, [token]);
     return(
         <>
-        <Header/>
+        <HeaderProtected/>
                 <Dashboard/>
         <Footer/>
         </>

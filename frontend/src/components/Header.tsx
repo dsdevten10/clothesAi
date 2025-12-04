@@ -68,7 +68,7 @@ export default function Header() {
                   to="/signup-user"
                   className="block px-4 py-2 hover:bg-pink-100 rounded cursor-pointer"
                 >
-                  Sign In Customer
+                  Sign Up User
                 </Link>
                 <Link
                   to="/signin-business"
@@ -101,7 +101,7 @@ export default function Header() {
                   to="/login-user"
                   className="block px-4 py-2 hover:bg-pink-100 rounded"
                 >
-                  Login Customer
+                  Login User
                 </Link>
                 <Link
                   to="/login-business"

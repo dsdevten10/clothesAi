@@ -40,7 +40,7 @@ const { login } = useContext(AuthContext);
   return (
     <div className="w-full min-h-screen flex items-center justify-center bg-gray-100 p-4">
       <div className="bg-white p-8 rounded-2xl shadow-xl w-full max-w-md">
-        <h1 className="text-2xl font-semibold mb-6 text-center">Login</h1>
+        <h1 className="text-2xl font-semibold mb-6 text-center">Login: Business Owner</h1>
 
         <form className="space-y-4" onSubmit={handleLogin}>
           <div>
@@ -69,7 +69,7 @@ const { login } = useContext(AuthContext);
 
           <button
             type="submit"
-            className="w-full p-3 rounded-xl shadow bg-black text-white font-semibold"
+  className="w-full p-3 rounded-xl shadow bg-pink-500 hover:bg-pink-600 text-white font-semibold transition"
           >
             Sign In
           </button>

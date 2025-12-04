@@ -14,7 +14,7 @@ exports.seed = async function(knex) {
     { id: 5, name: "jacket", price: 59.99, image: "http://localhost:8080/public/pictures/jacket.png", items:7 },
     { id: 6, name: "hoodie", price: 34.99, image: "http://localhost:8080/public/pictures/hoodie.png", items: 15 },
     { id: 7, name: "shoe", price: 69.99, image: "http://localhost:8080/public/pictures/shoe.png" , items: 25},
-    { id: 8, name: "sccessories", price: 14.99, image: "http://localhost:8080/public/pictures/accessories.png", items:40 }
+    { id: 8, name: "accessories", price: 14.99, image: "http://localhost:8080/public/pictures/accessories.png", items:40 }
   ]);
 };
 

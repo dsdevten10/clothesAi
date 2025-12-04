@@ -59,8 +59,38 @@ async function updateItem(id, items) {
 }
 
   return (
-    <div className="min-h-screen bg-gray-100 p-8">
-      <h1 className="text-4xl font-bold mb-10 text-center">Welcome to the Dashboard</h1>
+    <div className="min-h-screen bg-gray-100 p-8 pt-24">
+      <h1 className="text-4xl font-bold mb-10 text-center">Welcome to your Dashboard</h1>
+      <h2 className="font-bold mb-10 text-center">Change your Database below</h2>
+
+ {/* 🔴 ADDED TABLE SHOWING DATABASE */}
+      <div className="w-3/4 mx-auto mb-12 rounded-xl shadow bg-gray-200 p-4"> {/* 🔴 centered + 75% width */}
+        <table className="w-full text-center">
+          <thead className="bg-gray-300 rounded-xl">
+            <tr>
+              <th className="p-3 font-semibold">ID</th>
+              <th className="p-3 font-semibold">Name</th>
+              <th className="p-3 font-semibold">Price</th>
+              <th className="p-3 font-semibold">Items</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {clothes.map((item) => (
+              <tr key={item.id} className="border-b border-gray-400">
+                <td className="p-2">{item.id}</td>
+                <td className="p-2 capitalize">{item.name}</td>
+                <td className="p-2">${item.price}</td>
+                <td className="p-2">{item.items}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      {/* 🔴 END ADDED TABLE */}
+
+
+
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {clothes.map((item) => (

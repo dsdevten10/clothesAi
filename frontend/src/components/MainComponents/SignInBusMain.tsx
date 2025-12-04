@@ -9,7 +9,7 @@ export default function SignInBusMain() {
       <div className="w-full max-w-sm bg-white border border-gray-300 rounded-lg shadow-sm p-6">
         
         <h1 className="text-2xl font-medium mb-4 text-gray-900">
-          Sign in as Business
+          Sign In: Business Owner
         </h1>
 
         {/* Form */}
