@@ -1,9 +1,10 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 export default function LoginUserCom() {
   const [form, setForm] = useState({ email: "", password: "" });
 
-  const handleChange = (e) => {
+  const handleChange = (e: { target: { name: any; value: any; }; }) => {
     setForm({ ...form, [e.target.name]: e.target.value });
   };
 
@@ -30,11 +31,13 @@ export default function LoginUserCom() {
             type="password"
             className="rounded-xl border p-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
           />
-
-          <button className="mt-2 rounded-xl bg-blue-600 hover:bg-blue-700 w-full py-2 text-white text-md transition">
+          <Link to="/user-page">
+          <button 
+           className="mt-2 rounded-xl bg-blue-600 hover:bg-blue-700 w-full py-2 text-white text-md transition">
             Login
           </button>
-
+          </Link>
+    
           <div className="flex items-center gap-2 my-4">
             <div className="flex-1 h-px bg-gray-300"></div>
             <span className="text-gray-500 text-sm">or</span>

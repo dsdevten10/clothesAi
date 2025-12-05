@@ -23,6 +23,7 @@ app.use((req, res, next)=> {
 // ROUTES 
 app.use("/api/clothes", clothesRoutes); // ora punta al file corretto 
 app.use("/auth", authRoutes); 
+//app.use("/stripe", stripeRoute)
 
 //route per le immagini statiche 
 app.use(

@@ -10,6 +10,7 @@ import SignupUser from "../Pages/SignupUser"
 import LogInBusiness from "../Pages/LogInBusiness"
 import LoginUser from "../Pages/LoginUser"
 import DashPage from "../Pages/DashPage"
+import UserPage from "../Pages/UserPage"
 import ProtectedRoute from "./ProtectedRoute" // protegge dash page 
 
 export default function RouterApp(){
@@ -22,6 +23,7 @@ export default function RouterApp(){
             <Route path="/signup-user" element={<SignupUser/>}/>
             <Route path="/login-business" element={<LogInBusiness/>}/>
             <Route path="/login-user" element={<LoginUser/>}/>
+            <Route path="/user-page" element={<UserPage/>}/>
             <Route path="/dash" element={<ProtectedRoute>
                          <DashPage />
                          </ProtectedRoute>}/>

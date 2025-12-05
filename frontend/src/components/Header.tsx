@@ -6,18 +6,20 @@ export default function Header() {
   const [openLogin, setOpenLogin] = useState(false);
 
   // added REFS TO DETECT CLICKS OUTSIDE
-  const signinRef = useRef(null); 
-  const logInRef = useRef(null); 
+  const signinRef = useRef<HTMLDivElement | null>(null); 
+  const logInRef = useRef<HTMLDivElement | null>(null); 
 
   //ADDED CLICK OUTSIDE LISTENER
   useEffect(()=>{
-    function handleClickOutside(e){
+    function handleClickOutside(e: MouseEvent){
+        const target = e.target as Node | null;
         // if click outside both dropdown areas >> close 
-        if(signinRef.current &&
-            !signinRef.current.contains(e.target) &&
-             logInRef.current &&
-              !logInRef.current.contains(e.target)
-            ){
+        if(
+          signinRef.current &&
+          (!target || !signinRef.current.contains(target)) &&
+          logInRef.current &&
+          (!target || !logInRef.current.contains(target))
+        ){
                 setOpenSignIn(false)
                 setOpenLogin(false)
             }
@@ -82,6 +84,7 @@ export default function Header() {
 
           {/* LOGIN BUTTON */}
           <div className="relative" ref={logInRef}>
+          
             <button
               onClick={() => {
                 setOpenLogin(!openLogin)
@@ -91,7 +94,7 @@ export default function Header() {
             >
               Login
             </button>
-
+        
             {/* DROPDOWN LOGIN */}
             {openLogin && (
               <div
